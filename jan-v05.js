@@ -8,3 +8,5 @@ function janCodes(s){return String(s||'').split(/[\s,、;]+/).filter(Boolean)}
 function janOwners(d,s){return d.paints.filter(p=>janCodes(p.jan).includes(s))}
 function seedJAN(d){let n=0;for(const e of JAN83){const matches=d.paints.filter(p=>p.series===e.series&&String(p.code).toUpperCase().replace(/[-\s]/g,'')===e.code);if(matches.length!==1||!janValid(e.jan))continue;const p=matches[0];if(janOwners(d,e.jan).length)continue;p.jan=[...new Set([...janCodes(p.jan),e.jan])].join(',');n++}return n}
 function validateJANInput(s,id){const a=janCodes(s);if(a.some(j=>!janValid(j)))throw Error('JANは8桁または13桁の正しいチェック数字を含む番号を入力してください。');if(a.some(j=>janOwners(db,j).some(p=>p.id!==id)))throw Error('別の塗料に登録済みのJANです。');return [...new Set(a)].join(',')}
+
+JAN83.push(...catalog101.filter(x=>x.jan).map(({series,code,jan,source})=>({series,code,jan,source})));

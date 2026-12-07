@@ -1,7 +1,7 @@
 'use strict';
 const standardKeys=new Set([...aqueousCatalog,...extraCatalog,...Array.from({length:8},(_,i)=>['Mr.カラー','C'+(i+1)])].map(([s,c])=>s+'\u0000'+c));
 function standardIdentity(p){return standardKeys.has(p.series+'\u0000'+String(p.code).toUpperCase().replace(/[-\s]/g,''))}
-function catalogMetadata(d){for(const p of d.paints){if(!p.catalogOrigin)p.catalogOrigin=standardIdentity(p)?'standard':'custom';if(p.catalogOrigin==='standard'){p.maker=p.maker||'GSIクレオス';p.paintType=p.paintType||(p.series==='Mr.カラー'?'ラッカー':'水性アクリル')}else{p.maker=p.maker||'';p.paintType=p.paintType||'不明'}if(p.volumeMl===undefined)p.volumeMl=null}}
+function catalogMetadata(d){for(const p of d.paints){if(!p.catalogOrigin)p.catalogOrigin=standardIdentity(p)?'standard':'custom';if(p.catalogOrigin==='standard'){p.maker=p.maker||'GSIクレオス';p.paintType=p.paintType||(p.series==='Mr.カラー'?'ラッカー':'水性アクリル')}else{p.maker=p.maker||'';p.paintType=p.paintType||'不明'}if(p.volumeMl===undefined)p.volumeMl=null;const a=catalog101.find(x=>x.series===p.series&&x.code===String(p.code).toUpperCase().replace(/[-\s]/g,''));if(a){p.catalogOrigin='standard';p.maker=p.maker||'GSIクレオス';if(!p.paintType||p.paintType==='不明')p.paintType='水性アクリル';if(p.volumeMl==null||p.volumeMl==='')p.volumeMl=a.volumeMl}}}
 function hiddenSeries(){try{let a=JSON.parse(localStorage.getItem('paint-hidden-series-v091'));if(Array.isArray(a))return a}catch{}return ['Mr.カラー']}
 function catalogVisible(p){return p.catalogOrigin==='custom'||!hiddenSeries().includes(p.series)}
 function catalogEligible(p){return tab!=='all'||(catalogVisible(p)&&(catalogMode==='all'||p.catalogOrigin===catalogMode))}
