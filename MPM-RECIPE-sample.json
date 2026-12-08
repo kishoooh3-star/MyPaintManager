@@ -1,0 +1,50 @@
+{
+  "format": "MPM-RECIPE",
+  "schemaVersion": 1,
+  "title": "テスト配色（サンプル）",
+  "kit": "HG テスト機体",
+  "scale": "1/144",
+  "concept": "白とグレーの配色例",
+  "colors": [
+    {
+      "part": "外装",
+      "hex": "#f3f2ed",
+      "ratio": 60,
+      "paint": {
+        "maker": "GSIクレオス",
+        "series": "水性ホビーカラー",
+        "code": "H1",
+        "name": "ホワイト"
+      },
+      "notes": "参考配色"
+    },
+    {
+      "part": "フレーム",
+      "hex": "#555555",
+      "ratio": 40,
+      "mix": [
+        {
+          "maker": "GSIクレオス",
+          "series": "水性ホビーカラー",
+          "code": "H1",
+          "name": "ホワイト",
+          "percent": 25
+        },
+        {
+          "maker": "GSIクレオス",
+          "series": "水性ホビーカラー",
+          "code": "H2",
+          "name": "ブラック",
+          "percent": 75
+        }
+      ]
+    }
+  ],
+  "steps": [
+    "下地処理",
+    "外装塗装",
+    "仕上げ"
+  ],
+  "finish": "任意",
+  "notes": "実際の色は試し塗りで確認"
+}

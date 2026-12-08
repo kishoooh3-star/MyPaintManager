@@ -1,0 +1,24 @@
+Node VM tests (v1.0.2 base + v1.0.3 patch)
+PASS 247 standard / 247 visible
+PASS 111 unique valid JAN
+PASS H1 aliases
+PASS eight themes/preferences
+PASS migration preserves inventory, photo, recipe and custom paint
+PASS capacity exact bytes / photo count
+PASS backup notice missing / seven days
+PASS unified sheet request / 14 cols / encoded backup
+PASS row mismatch detection
+PASS missing standard guard
+PASS all script assets present and precached
+PASS AI schema round-trip / ratio / progress
+PASS invalid format / invalid mix / wrong hex / XSS image rejected
+PASS strict inventory matching and ambiguous match
+PASS old recipe + AI recipe + image survive snapshot / migration / export
+PASS sheet payload retains legacy columns and full structured backup
+
+Chromium 390px UI tests (inline scripts; mocked persistence, no real network / IndexedDB)
+PASS import / preview / cancel-back / existing recipe / current inventory
+PASS purchase list / progress persistence
+PASS photo compression / JSON export
+PASS simulated snapshot reload and detail
+PASS no JS page errors
